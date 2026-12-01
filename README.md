@@ -2,7 +2,7 @@
 
 [访问站点](https://nobs1.github.io/) · [修改器下载与版本记录](https://github.com/nOBS1/nOBS1.github.io/releases)
 
-GitHub Pages 从 `main` 分支根目录直接发布。首页目前展示《商业大亨》26 项修改器，搜索入口在 `library.html`。
+GitHub Pages 从 `main` 分支根目录直接发布。首页展示[《电商大亨》](https://store.steampowered.com/app/4249850/?l=schinese)的 26 项修改器。支持游戏 v1.1.3，理论支持后续更新。修改器文件版本为 `1.0.0.0`，搜索入口在 `library.html`。
 
 ## 更新下载
 
