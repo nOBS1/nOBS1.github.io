@@ -135,6 +135,16 @@ kbd { flex-shrink: 0; font: .78rem/1.4 var(--mono); border: 1px solid #3c3d49; b
 .game-card p .icon { color: var(--accent); margin-right: .45rem; }
 .game-card b { margin-inline: .4rem; }
 .empty { padding: 2rem 0; }
+.detail-links { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
+.related-game, .thread-link { color: var(--accent); font-size: .86rem; text-decoration: underline; text-underline-offset: .2em; }
+.feedback { max-width: 52rem; margin-bottom: 3.5rem; border-top: 1px solid var(--line); padding-top: 1.7rem; }
+.feedback > p { margin: .75rem 0 1rem; color: var(--muted); }
+.feedback > .feedback-status { font-size: .88rem; margin: .85rem 0; }
+.comments { list-style: none; padding: 0; }
+.comments li { padding: .95rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.comments li > a { margin-inline-start: .75rem; color: var(--muted); font-size: .8rem; }
+.comments p { margin-top: .35rem; white-space: pre-wrap; }
+.thread-link { display: inline-block; margin-block: .5rem; }
 @media (max-width: 840px) {
   .topbar { gap: 1.7rem; }
   .hero-content { max-width: 490px; }

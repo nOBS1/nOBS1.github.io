@@ -1,0 +1,51 @@
+name: Publish site and player feedback
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  issue_comment:
+    types: [created, edited, deleted]
+
+permissions: {}
+concurrency:
+  group: pages-${{ github.event_name == 'issue_comment' && github.event.issue.number != 1 && github.run_id || 'site' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'issue_comment' || github.event.issue.number == 1)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Prepare pages and latest public comments
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir _site
+          cp -r -- assets *.html favicon.ico README.md _site/
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues/1/comments?per_page=100" > "$RUNNER_TEMP/comments.json"
+          python3 .github/scripts/render_feedback.py _site/esports-legend.html "$RUNNER_TEMP/comments.json"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: publish
+        uses: actions/deploy-pages@v4
