@@ -33,6 +33,11 @@ if (copy && navigator.clipboard?.writeText) {
 }
 
 const search = document.querySelector('#game-search');
+// Bookmarks from the former E-Shop Tycoon homepage used these two sections.
+if (search && ['#features', '#release'].includes(location.hash)) {
+  location.replace('e-shop-tycoon.html' + location.hash);
+}
+
 if (search) {
   const games = Array.from(document.querySelectorAll('[data-game]'));
   search.closest('label').hidden = false;
