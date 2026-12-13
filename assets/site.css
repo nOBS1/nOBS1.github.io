@@ -127,6 +127,7 @@ kbd { flex-shrink: 0; font: .78rem/1.4 var(--mono); border: 1px solid #3c3d49; b
 .game-card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .game-card:hover { border-color: #8979ad; }
 .game-card img { width: 100%; height: auto; aspect-ratio: 1.95; object-fit: cover; object-position: 75% 50%; }
+.game-card img.cover-left { object-position: left center; }
 .game-card > div { padding: 1.2rem; }
 .game-card small { color: var(--accent); }
 .game-card h2 { margin-top: .3rem; }
