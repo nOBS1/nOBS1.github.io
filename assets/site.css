@@ -130,6 +130,10 @@ kbd { flex-shrink: 0; font: .78rem/1.4 var(--mono); border: 1px solid #3c3d49; b
 .game-card > div { padding: 1.2rem; }
 .game-card small { color: var(--accent); }
 .game-card h2 { margin-top: .3rem; }
+article.game-card { position: relative; }
+.game-card h2 a::after { content: ""; position: absolute; inset: 0; }
+.game-card .store-link { position: relative; color: var(--accent); text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; }
+.game-card .store-link:hover { color: white; }
 .game-card span, .game-card p, .empty { font-size: .87rem; color: var(--muted); }
 .game-card p { margin-top: 1.2rem; }
 .game-card p .icon { color: var(--accent); margin-right: .45rem; }
